@@ -1,0 +1,542 @@
+/* free signals: https://194-242-56-10.sslip.io/m/gh */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-tint: var(--tint);
+  --color-tint-strong: var(--tint-strong);
+  --color-rule: var(--rule);
+  --color-scrim: var(--scrim);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+
+  /*
+   * Light is the same design, not a different one: three surfaces, one blue
+   * accent, and the panel separated from the thread by tone rather than by a
+   * heavier border. Inverted from dark, the page is the near-white and the
+   * sidebar the grey, because on a light screen the reading surface should be
+   * the brightest thing on it.
+   */
+  --background: oklch(0.995 0.001 264);
+  --surface: oklch(0.968 0.003 264);
+  --surface-raised: oklch(1 0 0);
+  --foreground: oklch(0.215 0.012 264);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.215 0.012 264);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.215 0.012 264);
+  /* Darkened a step from the dark-mode blue, which is too pale on white. */
+  --primary: oklch(0.545 0.204 259);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.955 0.002 264);
+  --secondary-foreground: oklch(0.215 0.012 264);
+  --muted: oklch(0.952 0.002 264);
+  --muted-foreground: oklch(0.505 0.01 264);
+  --accent: oklch(0.952 0.002 264);
+  --accent-foreground: oklch(0.215 0.012 264);
+  --destructive: oklch(0.545 0.22 27.3);
+  --border: oklch(0 0 0 / 11%);
+  --input: oklch(0 0 0 / 15%);
+  --ring: oklch(0.62 0 0);
+
+  /*
+   * The tints the chrome is built from. Frosted panels were written as white at
+   * seven percent, which on a white page is nothing at all; naming them lets
+   * both themes tint in the direction that actually shows.
+   */
+  --tint: oklch(0 0 0 / 5%);
+  --tint-strong: oklch(0 0 0 / 8%);
+  --rule: oklch(0 0 0 / 18%);
+  --scrim: oklch(0.215 0.012 264 / 35%);
+
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.968 0.003 264);
+  --sidebar-foreground: oklch(0.215 0.012 264);
+  --sidebar-primary: oklch(0.545 0.204 259);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.952 0.002 264);
+  --sidebar-accent-foreground: oklch(0.215 0.012 264);
+  --sidebar-border: oklch(0 0 0 / 11%);
+  --sidebar-ring: oklch(0.62 0 0);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --tint: oklch(1 0 0 / 7%);
+  --tint-strong: oklch(1 0 0 / 11%);
+  --rule: oklch(1 0 0 / 15%);
+  --scrim: oklch(0 0 0 / 50%);
+
+  /*
+   * Three levels of dark, faintly cool rather than pure grey, so the panel
+   * reads as sitting above the page and the composer as sitting above the
+   * panel. Flat black on black loses that hierarchy entirely.
+   */
+  --background: oklch(0.135 0.004 264);
+  --surface: oklch(0.185 0.004 264);
+  --surface-raised: oklch(0.228 0.005 264);
+  --foreground: oklch(0.97 0.002 264);
+  --card: oklch(0.205 0.004 264);
+  --card-foreground: oklch(0.97 0.002 264);
+  --popover: oklch(0.228 0.005 264);
+  --popover-foreground: oklch(0.97 0.002 264);
+  /*
+   * One accent, and it is blue. It marks exactly three things: the send
+   * action, the focused composer, and a verified-correct call. Anything else
+   * that wants attention has to earn it some other way.
+   */
+  --primary: oklch(0.585 0.196 258);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 13%);
+  /*
+   * Neutral, not the accent. Every focusable thing in the app draws its focus
+   * ring from this token, so pointing it at the accent put a blue outline
+   * around cards, sidebar rows and scroll regions alike. The composer states
+   * its own accent border, which is the one place the colour means something.
+   */
+  --ring: oklch(0.55 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /*
+   * Tailwind v4 resets buttons to the CSS default, which is `auto`. Every
+   * control in here is a thing you click, so put the pointer back rather than
+   * remembering to add it to each one.
+   */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+/*
+ * A word that is still being written.
+ *
+ * Used only on the label of the stage currently running. The sweep is slow and
+ * low contrast on purpose: it should read as "this is in progress", not as a
+ * loading bar demanding to be watched.
+ */
+@keyframes sift-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.sift-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--muted-foreground) 0%,
+    var(--foreground) 45%,
+    var(--muted-foreground) 90%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sift-shimmer 2.4s linear infinite;
+}
+
+/* Long passages end in a fade rather than a hard cut when collapsed. */
+.sift-fade-bottom {
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sift-shimmer {
+    animation: none;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: var(--muted-foreground);
+  }
+}
+
+::selection {
+  background: color-mix(in oklch, var(--primary) 40%, transparent);
+}
+
+/*
+ * Motion.
+ *
+ * Everything here is between 120ms and 260ms. Anything slower stops feeling
+ * like a response to what you did and starts feeling like something you are
+ * waiting for. The easing overshoots slightly on entrances, which is what makes
+ * a thing arriving read as arriving rather than fading up.
+ */
+/*
+ * A sent message arriving.
+ *
+ * The first version moved six pixels and scaled by four percent, which is
+ * technically an animation and practically invisible. It comes in from the side
+ * it is anchored to, overshoots a little, and settles: the overshoot is the part
+ * that reads as a bounce rather than a fade.
+ */
+@keyframes sift-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(16px, 6px, 0) scale(0.9);
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes sift-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sift-caret {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  95% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.sift-pop {
+  /* Grows from the corner it is pinned to, not from its middle. */
+  transform-origin: right center;
+  animation: sift-pop 260ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.sift-rise {
+  animation: sift-rise 240ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+/* The bar that follows text as it is revealed. */
+.sift-caret::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--primary);
+  animation: sift-caret 1s steps(1, end) infinite;
+}
+
+/*
+ * The composer grows to fit its text, so the native scrollbar only ever appears
+ * for a moment at the ceiling and looks like a defect while it does.
+ */
+.sift-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.sift-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sift-pop,
+  .sift-rise {
+    animation: none;
+  }
+
+  .sift-caret::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/*
+ * Toasts, wearing sift's palette.
+ *
+ * The package publishes its tokens at zero specificity, so pointing them at the
+ * variables already on the page is the whole integration: a toast then follows
+ * the theme toggle without the Toaster needing to be told which theme is on.
+ */
+[data-embertoast-toaster] {
+  --et-font: var(--font-sans);
+  --et-bg: var(--surface-raised);
+  --et-bg-highlight: var(--tint);
+  --et-border: var(--border);
+  --et-title: var(--foreground);
+  --et-body: var(--muted-foreground);
+  --et-muted: var(--muted-foreground);
+  --et-faint: var(--border);
+  --et-link: var(--foreground);
+  --et-btn-bg: var(--tint);
+  --et-btn-bg-hover: var(--tint-strong);
+  --et-btn-border: var(--border);
+  --et-btn-fg: var(--foreground);
+  --et-color-success: var(--primary);
+  --et-color-error: var(--destructive);
+  --et-radius: 14px;
+}
+
+/*
+ * Where the thread meets the chrome.
+ *
+ * A hard edge under the header makes text look cut off mid-line as it scrolls
+ * past; a fade to the page colour makes it look like it is going somewhere. The
+ * mix with transparent is deliberate: a plain `transparent` stop interpolates
+ * through rgba(0,0,0,0) and leaves a grey bloom over a light background.
+ */
+.sift-edge-top,
+.sift-edge-bottom {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+}
+
+.sift-edge-top {
+  /* Overlapped by a pixel at each end. A fade that stops exactly where the
+     header stops leaves a hairline of unfaded text on any display whose device
+     pixel ratio is not a whole number, which on Windows is most of them. */
+  top: -1px;
+  height: 2rem;
+  background: linear-gradient(
+    to bottom,
+    var(--background),
+    color-mix(in oklch, var(--background) 0%, transparent)
+  );
+}
+
+.sift-edge-bottom {
+  bottom: -1px;
+  height: 3rem;
+  background: linear-gradient(
+    to top,
+    var(--background),
+    color-mix(in oklch, var(--background) 0%, transparent)
+  );
+}
+
+/*
+ * The orb on the opening screen.
+ *
+ * There is no hard circle anywhere in here. The body is clipped to a round
+ * shape and then blurred, so the silhouette dissolves at its own edge, and the
+ * light it throws is a wash of several hues rather than one halo. A crisp rim
+ * would make it a ball sitting on the page; without one it reads as something
+ * lit from inside.
+ *
+ * Colours are fixed rather than themed, and they are deliberately quiet: a
+ * muted indigo that cools towards slate where the light lands and deepens to
+ * near-navy away from it. Two louder versions came before this one, a pastel
+ * rainbow and a saturated blue, and both drew more attention than the sentence
+ * underneath them, which is the thing somebody is actually meant to read.
+ */
+.sift-orb {
+  --orb-size: 104px;
+  /* Blur scales with the orb, so it stays the same object at any size. */
+  --orb-blur: calc(var(--orb-size) * 0.028);
+  position: relative;
+  width: var(--orb-size);
+  height: var(--orb-size);
+  isolation: isolate;
+}
+
+/* The light it spills, in the same hues that are inside it. */
+.sift-orb::before {
+  content: "";
+  position: absolute;
+  inset: -32%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 44% 40%, oklch(0.58 0.1 268 / 0.34), transparent 56%),
+    radial-gradient(circle at 62% 62%, oklch(0.52 0.09 280 / 0.22), transparent 52%);
+  filter: blur(calc(var(--orb-size) * 0.14));
+  animation: sift-orb-bloom 7s ease-in-out infinite;
+}
+
+.sift-orb-body {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: oklch(0.46 0.09 268);
+  /* Clipped first, blurred after: the clip edge is what softens. */
+  filter: blur(var(--orb-blur));
+  animation: sift-orb-float 7s ease-in-out infinite;
+}
+
+/* The colour inside, turning slowly. Oversized so its edges never sweep into view. */
+.sift-orb-swirl {
+  position: absolute;
+  inset: -35%;
+  background:
+    radial-gradient(circle at 34% 28%, oklch(0.78 0.05 250) 0%, transparent 44%),
+    radial-gradient(circle at 70% 36%, oklch(0.56 0.1 262) 0%, transparent 48%),
+    radial-gradient(circle at 64% 76%, oklch(0.42 0.09 285) 0%, transparent 50%),
+    radial-gradient(circle at 26% 74%, oklch(0.35 0.07 268) 0%, transparent 48%);
+  filter: blur(calc(var(--orb-size) * 0.04));
+  animation: sift-orb-turn 17s linear infinite;
+}
+
+/*
+ * The highlight, which does not turn. Light comes from the top left and stays
+ * there; a specular that travels with the swirl reads as a sticker.
+ */
+.sift-orb-gloss {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 33% 27%, oklch(1 0 0 / 0.6) 0%, oklch(1 0 0 / 0) 30%);
+}
+
+@keyframes sift-orb-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes sift-orb-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.025);
+  }
+}
+
+@keyframes sift-orb-bloom {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* The opening screen assembles rather than appearing all at once. */
+@keyframes sift-orb-arrive {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sift-arrive {
+  animation: sift-orb-arrive 620ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sift-orb::before,
+  .sift-orb-body,
+  .sift-orb-swirl,
+  .sift-arrive {
+    animation: none;
+  }
+}
+
